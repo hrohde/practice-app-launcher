@@ -1,0 +1,28 @@
+name: Build Windows App
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install pyinstaller
+
+      - name: Build app
+        run: pyinstaller --windowed --onefile --name PracticeApp practice.py
+
+      - name: Upload built exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: PracticeApp-Windows
+          path: dist/PracticeApp.exe
